@@ -1,0 +1,2 @@
+* text=auto eol=lf
+firmware/vendor/* -text -whitespace

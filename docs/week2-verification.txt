@@ -1,0 +1,89 @@
+COMMAND python -m unittest discover -s tests -v
+EVENT {"type": "card", "uid": "A1000001", "action": "BORROW"}
+LOCAL_LOOKUP {"kind": "STUDENT", "name": "Sinh viên demo A"}
+EVENT {"type": "card", "uid": "FFFFFFFF", "action": "BORROW"}
+LOCAL_LOOKUP {"kind": "UNKNOWN"}
+test_command_transport (test_pyserial.PySerialLoopback.test_command_transport) ... ok
+test_json_line_over_transport (test_pyserial.PySerialLoopback.test_json_line_over_transport) ... ok
+test_duplicate_rolls_back (test_register_tag.RegisterTag.test_duplicate_rolls_back) ... ok
+test_replace_tag (test_register_tag.RegisterTag.test_replace_tag) ... ok
+test_bad_uid (test_serial.SerialProtocol.test_bad_uid) ... ok
+test_commands (test_serial.SerialProtocol.test_commands) ... ok
+test_fragmented_frame (test_serial.SerialProtocol.test_fragmented_frame) ... ok
+test_invalid_json_recovers (test_serial.SerialProtocol.test_invalid_json_recovers) ... ok
+test_lookup_and_no_transactions (test_serial.SerialProtocol.test_lookup_and_no_transactions) ... ok
+test_missing_db_not_created (test_serial.SerialProtocol.test_missing_db_not_created) ... ok
+test_multiple_frames (test_serial.SerialProtocol.test_multiple_frames) ... ok
+test_overflow_recovers (test_serial.SerialProtocol.test_overflow_recovers) ... ok
+test_uid_lengths (test_serial.SerialProtocol.test_uid_lengths) ... ok
+test_unknown_event (test_serial.SerialProtocol.test_unknown_event) ... ok
+test_borrow_return (test_workflow.Workflow.test_borrow_return) ... ok
+test_changed_duplicate (test_workflow.Workflow.test_changed_duplicate) ... ok
+test_concurrent_borrow (test_workflow.Workflow.test_concurrent_borrow) ... ok
+test_disabled (test_workflow.Workflow.test_disabled) ... ok
+test_double_borrow (test_workflow.Workflow.test_double_borrow) ... ok
+test_duplicate (test_workflow.Workflow.test_duplicate) ... ok
+test_face_required_by_default (test_workflow.Workflow.test_face_required_by_default) ... ok
+test_integrity (test_workflow.Workflow.test_integrity) ... ok
+test_invalid_action (test_workflow.Workflow.test_invalid_action) ... ok
+test_maintenance (test_workflow.Workflow.test_maintenance) ... ok
+test_no_overwrite (test_workflow.Workflow.test_no_overwrite) ... ok
+test_return_without_loan (test_workflow.Workflow.test_return_without_loan) ... ok
+test_unknown_tags (test_workflow.Workflow.test_unknown_tags) ... ok
+test_wrong_returner (test_workflow.Workflow.test_wrong_returner) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 1.296s
+
+OK
+
+
+COMMAND python -m gateway.main --simulate
+SIMULATION — no hardware, MQTT or face verification
+EVENT {"type": "hello", "protocol": 1}
+SIMULATED_TX PING
+EVENT {"type": "card", "uid": "A1000001", "action": "BORROW"}
+LOCAL_LOOKUP {"kind": "STUDENT", "name": "Sinh viên demo A"}
+SIMULATED_TX OK
+EVENT {"type": "card", "uid": "D1000001", "action": "BORROW"}
+LOCAL_LOOKUP {"kind": "DEVICE", "name": "Arduino Uno demo"}
+SIMULATED_TX OK
+
+
+COMMAND python -m gateway.main --list-ports
+NO_SERIAL_PORTS_FOUND
+
+
+COMMAND python firmware/build.py
+   text	   data	    bss	    dec	    hex	filename
+   5836	     80	    156	   6072	   17b8	C:\Documents\Github\IoT-Lab-Equipment\firmware\build\station.elf
+
+
+
+Firmware vector checks OK: stack in SRAM, Thumb reset handler in Flash, SysTick and USART1 interrupt vectors present.
+Firmware was not flashed. RC522 driver has not been tested on real hardware.
+
+ST-LINK PROBE (not a software unit test)
+xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:44)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+srst_only separate srst_nogate srst_open_drain connect_deassert_srst
+adapter speed: 1000 kHz
+Error: open failed
+
+Traceback (most recent call last):
+  File "C:\Documents\Github\IoT-Lab-Equipment\firmware\device.py", line 15, in <module>
+    if a.action=='probe':run('init; shutdown')
+                         ~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Documents\Github\IoT-Lab-Equipment\firmware\device.py", line 14, in run
+    def run(cmd):subprocess.run(base+['-c',cmd],check=True,cwd=root)
+                 ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\OS\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Documents\\Github\\IoT-Lab-Equipment\\.tools\\xpack-openocd-0.12.0-7\\bin\\openocd.exe', '-s', 'C:\\Documents\\Github\\IoT-Lab-Equipment\\.tools\\xpack-openocd-0.12.0-7\\openocd\\scripts', '-f', 'board/stm32f429disc1.cfg', '-c', 'adapter speed 1000', '-c', 'init; shutdown']' returned non-zero exit status 1.
+
+Exit code: 1
+
+Hardware gate remains open: attach STM32 ST-LINK Mini-B and confirm board revision. No board memory was written. LCD is pending.

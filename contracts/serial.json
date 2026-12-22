@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "uart": {
+    "instance": "USART1",
+    "tx": "PA9",
+    "rx": "PA10",
+    "baud": 115200,
+    "data_bits": 8,
+    "parity": "none",
+    "stop_bits": 1
+  },
+  "framing": "UTF-8 JSON object followed by LF. CRLF accepted. Firmware command input uses ASCII lines.",
+  "board_events": [
+    {
+      "type": "hello",
+      "board": "STM32F429I-DISC1",
+      "protocol": 1
+    },
+    {
+      "type": "reader",
+      "version": 146,
+      "connected": true
+    },
+    {
+      "type": "card",
+      "uid": "A1000001",
+      "action": "BORROW"
+    },
+    {
+      "type": "mode",
+      "action": "RETURN"
+    },
+    {
+      "type": "pong"
+    },
+    {
+      "type": "ack",
+      "command": "OK"
+    },
+    {
+      "type": "error",
+      "code": "LINE_OVERFLOW"
+    }
+  ],
+  "host_commands": [
+    "PING\n",
+    "OK\n",
+    "ERROR\n"
+  ],
+  "notes": [
+    "OK means known UID in diagnostic week 2, never a successful loan.",
+    "Firmware startup sends hello once. Gateway sends PING on connection, so PONG is sufficient if hello was missed.",
+    "Remove card for more than 600 ms before rescanning. Multiple-card collision is rejected.",
+    "Driver is compiled but not validated against a physical reader."
+  ]
+}

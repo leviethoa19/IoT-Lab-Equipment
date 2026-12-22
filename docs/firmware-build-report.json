@@ -1,0 +1,10 @@
+{
+  "compiler": "arm-none-eabi-gcc.exe (xPack GNU Arm Embedded GCC x86_64) 14.2.1 20241119",
+  "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5836\t     80\t    156\t   6072\t   17b8\tC:\\Documents\\Github\\IoT-Lab-Equipment\\firmware\\build\\station.elf\n",
+  "hardware_tested": false,
+  "files": {
+    "station.bin": "7af11fc273292f040160c2f25d99038718bd17f58a1fb693ef2201a8f54f5615",
+    "station.elf": "3f8be6587e85c6b288e0b48c0e31468dd83c9b6e08ac2ad6b600de82d5159b3f",
+    "station.hex": "55d8aa62cc67d11fa1405098fb49abe1d76fd6d29f5a76cb6c8cbddce713c30e"
+  }
+}

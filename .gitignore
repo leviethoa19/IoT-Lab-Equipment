@@ -3,3 +3,9 @@ __pycache__/
 *.sqlite3
 .env
 private_faces/
+
+.venv/
+.tools/
+firmware/build/
+.backups/
+*.log
