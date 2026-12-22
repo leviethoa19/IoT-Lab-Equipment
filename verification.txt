@@ -1,0 +1,35 @@
+python -m unittest discover -s tests -v
+test_borrow_return (test_workflow.Workflow.test_borrow_return) ... ok
+test_changed_duplicate (test_workflow.Workflow.test_changed_duplicate) ... ok
+test_concurrent_borrow (test_workflow.Workflow.test_concurrent_borrow) ... ok
+test_disabled (test_workflow.Workflow.test_disabled) ... ok
+test_double_borrow (test_workflow.Workflow.test_double_borrow) ... ok
+test_duplicate (test_workflow.Workflow.test_duplicate) ... ok
+test_face_required_by_default (test_workflow.Workflow.test_face_required_by_default) ... ok
+test_integrity (test_workflow.Workflow.test_integrity) ... ok
+test_invalid_action (test_workflow.Workflow.test_invalid_action) ... ok
+test_maintenance (test_workflow.Workflow.test_maintenance) ... ok
+test_no_overwrite (test_workflow.Workflow.test_no_overwrite) ... ok
+test_return_without_loan (test_workflow.Workflow.test_return_without_loan) ... ok
+test_unknown_tags (test_workflow.Workflow.test_unknown_tags) ... ok
+test_wrong_returner (test_workflow.Workflow.test_wrong_returner) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.819s
+
+OK
+
+
+python demo.py
+DEMO CỤC BỘ — UID và xác minh khuôn mặt đều GIẢ LẬP
+BORROW demo-1 {'request_id': 'demo-1', 'success': True, 'code': 'OK', 'verification_mode': 'SIMULATED'}
+BORROW demo-1 {'request_id': 'demo-1', 'success': True, 'code': 'OK', 'verification_mode': 'SIMULATED'}
+BORROW demo-2 {'request_id': 'demo-2', 'success': False, 'code': 'DEVICE_UNAVAILABLE'}
+RETURN demo-3 {'request_id': 'demo-3', 'success': False, 'code': 'WRONG_BORROWER'}
+RETURN demo-4 {'request_id': 'demo-4', 'success': True, 'code': 'OK', 'verification_mode': 'NOT_REQUIRED'}
+Số lượt mượn đã lưu: 1
+Trạng thái cuối: AVAILABLE
+
+
+Seed database integrity OK
+{"students": 3, "devices": 5, "rfid_tags": 8, "loans": 0, "face_profiles": 0}

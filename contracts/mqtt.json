@@ -1,0 +1,42 @@
+{
+  "version": "0.1.0",
+  "status": "Thiết kế, chưa kết nối broker thật",
+  "transport": "MQTT over TLS, kiểm tra chứng chỉ, credentials qua biến môi trường",
+  "topics": [
+    {
+      "topic": "lab/station01/request",
+      "direction": "gateway → server",
+      "qos": 1,
+      "retain": false,
+      "payload_schema": "TransactionRequest trong openapi.json"
+    },
+    {
+      "topic": "lab/station01/response",
+      "direction": "server → gateway",
+      "qos": 1,
+      "retain": false,
+      "payload_schema": "TransactionResponse trong openapi.json"
+    },
+    {
+      "topic": "lab/station01/status",
+      "direction": "gateway → server",
+      "qos": 1,
+      "retain": true,
+      "example": {
+        "online": true
+      },
+      "last_will": {
+        "online": false
+      }
+    }
+  ],
+  "rules": [
+    "Gateway là nơi xác minh khuôn mặt 1:1 trong bộ nhớ, ràng buộc kết quả với UID và phiên đang chờ, hết hạn sau 30 giây. Đây là thiết kế cho tuần sau.",
+    "Server chỉ nhận request từ gateway được phân quyền. Không coi cờ boolean do trình duyệt gửi là bằng chứng xác thực.",
+    "Mỗi thao tác có UUID request_id. Gửi lại phải dùng cùng payload và request_id. Server lưu kết quả để trả lại.",
+    "QoS 1 có thể giao lặp, cần chống lặp trong database.",
+    "Mất kết nối thì dừng giao dịch mới. Timeout 10 giây chuyển UNKNOWN_PENDING, truy vấn kết quả theo request_id trước khi cho thao tác mới.",
+    "Chỉ hiển thị thành công khi có phản hồi server khớp request_id.",
+    "Không retain request/response, không đưa ảnh và embedding lên topic."
+  ]
+}

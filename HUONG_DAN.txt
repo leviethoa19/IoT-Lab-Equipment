@@ -1,0 +1,3 @@
+Mở BAT_DAU_TAI_DAY.html bằng trình duyệt để xem hồ sơ và hướng dẫn.
+Chạy python demo.py để xem mô phỏng.
+Tuần 1 không cần phần cứng. Firmware, webcam và mạng chưa được triển khai.

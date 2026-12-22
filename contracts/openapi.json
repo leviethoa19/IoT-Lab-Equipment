@@ -1,0 +1,332 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Lab Equipment API — hợp đồng dự kiến tuần 1",
+    "version": "0.1.0",
+    "description": "Chưa triển khai HTTP server. Chỉ có services.py chạy cục bộ. POST /transactions chỉ dành cho gateway tin cậy. Xác minh thật phải gắn với phiên giao dịch phía gateway, không nhận face_verified từ trình duyệt."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ],
+  "paths": {
+    "/students": {
+      "get": {
+        "summary": "GET /students — dự kiến",
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Dữ liệu sai"
+          },
+          "401": {
+            "description": "Chưa xác thực"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /students — dự kiến",
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Dữ liệu sai"
+          },
+          "401": {
+            "description": "Chưa xác thực"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "student_code": {
+                    "type": "string"
+                  },
+                  "full_name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "student_code",
+                  "full_name"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices": {
+      "get": {
+        "summary": "GET /devices — dự kiến",
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Dữ liệu sai"
+          },
+          "401": {
+            "description": "Chưa xác thực"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /devices — dự kiến",
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Dữ liệu sai"
+          },
+          "401": {
+            "description": "Chưa xác thực"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "device_code": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "device_code",
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/loans": {
+      "get": {
+        "summary": "GET /loans — dự kiến",
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Dữ liệu sai"
+          },
+          "401": {
+            "description": "Chưa xác thực"
+          }
+        }
+      }
+    },
+    "/overdue": {
+      "get": {
+        "summary": "GET /overdue — dự kiến",
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Dữ liệu sai"
+          },
+          "401": {
+            "description": "Chưa xác thực"
+          }
+        }
+      }
+    },
+    "/requests/{request_id}": {
+      "get": {
+        "summary": "GET /requests/{request_id} — dự kiến",
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Dữ liệu sai"
+          },
+          "401": {
+            "description": "Chưa xác thực"
+          }
+        },
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/transactions": {
+      "post": {
+        "summary": "POST /transactions — dự kiến",
+        "responses": {
+          "200": {
+            "description": "Thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu sai"
+          },
+          "401": {
+            "description": "Chưa xác thực"
+          },
+          "409": {
+            "description": "request_id đã dùng cho payload khác"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransactionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/students/{student_id}/face-enrollment": {
+      "post": {
+        "summary": "POST /students/{student_id}/face-enrollment — dự kiến",
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Dữ liệu sai"
+          },
+          "401": {
+            "description": "Chưa xác thực"
+          }
+        },
+        "parameters": [
+          {
+            "name": "student_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "description": "Bắt đầu phiên đăng ký tại gateway. Không truyền ảnh hoặc embedding qua MQTT. Chưa chọn thư viện AI ở tuần 1.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "consent": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "consent"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TransactionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_id",
+          "station_id",
+          "action",
+          "student_uid",
+          "device_uid"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "station_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "student_uid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "device_uid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "BORROW",
+              "RETURN"
+            ]
+          }
+        }
+      },
+      "TransactionResponse": {
+        "type": "object",
+        "required": [
+          "request_id",
+          "success",
+          "code"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "verification_mode": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ]
+}

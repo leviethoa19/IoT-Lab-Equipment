@@ -1,0 +1,75 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hồ sơ tuần 1 — STM32 RFID Webcam</title><style>body{font:16px/1.65 system-ui,sans-serif;color:#203249;background:#eff4f8;margin:0}main{max-width:1050px;margin:30px auto;padding:46px;background:white;border-radius:14px}h1{font-size:34px;line-height:1.25}h2{font-size:23px;margin-top:40px;color:#125b80}.eyebrow{font-size:12px;letter-spacing:2px;color:#526f80}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #cedce5;padding:11px;text-align:left;vertical-align:top}th{background:#edf4fa}pre{white-space:pre-wrap;background:#edf4fa;padding:20px;overflow-wrap:anywhere}a{color:#075f92}svg{width:100%;height:auto}blockquote{border-left:4px solid #2583a6;margin:24px 0;padding:15px;background:#eff8fa}footer{font-size:13px;color:#526579;margin-top:35px}@media(max-width:700px){main{padding:18px;margin:0}h1{font-size:27px}table{font-size:13px}}@media print{body{background:white}main{margin:0;padding:0}h2{break-after:avoid}tr{break-inside:avoid}nav{display:none}}</style><main>
+<p class="eyebrow">BỘ HỒ SƠ TUẦN 1 · MỘT NGƯỜI THỰC HIỆN</p>
+<h1>Quản lý mượn–trả thiết bị<br>STM32, RFID và webcam laptop</h1>
+<p>Tuần 1 đã có thiết kế hệ thống, SQLite với dữ liệu mẫu và chương trình mô phỏng nghiệp vụ. Chưa có firmware, kết nối MQTT, HTTP server hay xác minh khuôn mặt thật.</p>
+<nav><a href="#scope">Phạm vi</a> · <a href="#architecture">Kiến trúc</a> · <a href="#flow">Nghiệp vụ</a> · <a href="#database">Database</a> · <a href="#hardware">Phần cứng</a> · <a href="#run">Chạy thử</a> · <a href="#plan">Tiếp tục</a></nav>
+<h2 id="scope">1. Phạm vi và quyết định thiết kế</h2>
+<p>Mô hình một trạm, ba sinh viên và năm thiết bị mẫu. STM32F429I-DISC1 đọc RC522 và hiển thị hướng dẫn. Laptop nhận serial, dùng webcam xác minh khuôn mặt 1:1 theo chủ thẻ rồi gửi giao dịch qua MQTT Internet. Backend lưu SQLite và phục vụ website. Trong giai đoạn phát triển, gateway và backend cùng chạy trên laptop nhưng là hai tiến trình riêng.</p>
+<p>Hạn trả mặc định 7 ngày. Khi trả yêu cầu đúng thẻ người đã mượn, chưa bắt buộc webcam. Đây là các lựa chọn đề xuất có thể đổi. Việc quét thẻ thiết bị ghi nhận khai báo trả, chưa chứng minh thiết bị vật lý đã được đặt lại phòng.</p>
+<p>Chức năng cốt lõi gồm đăng ký người và thiết bị, đọc UID, mượn, trả, webcam khi mượn, lịch sử và danh sách thiết bị. Biểu đồ, Telegram và chức năng chống giả mạo khuôn mặt dành cho giai đoạn sau. Không cam kết xác minh chống ảnh hoặc video ở bản cơ bản.</p>
+<h2 id="architecture">2. Kiến trúc và phân công</h2>
+<svg viewBox="0 0 1000 130" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#536980"/></marker></defs><rect x="5.0" y="20" width="180.0" height="85" rx="10" fill="#edf4fa" stroke="#aac4d9"/><text x="15.0" y="52" font-size="15">RC522 + thẻ</text><text x="15.0" y="79" font-size="12">SPI</text><path d="M185.0 60h20" stroke="#536980" marker-end="url(#a)"/><rect x="205.0" y="20" width="180.0" height="85" rx="10" fill="#edf4fa" stroke="#aac4d9"/><text x="215.0" y="52" font-size="15">STM32F429</text><text x="215.0" y="79" font-size="12">Serial hai chiều</text><path d="M385.0 60h20" stroke="#536980" marker-end="url(#a)"/><rect x="405.0" y="20" width="180.0" height="85" rx="10" fill="#edf4fa" stroke="#aac4d9"/><text x="415.0" y="52" font-size="15">Laptop + webcam</text><text x="415.0" y="79" font-size="12">Python gateway / Wi-Fi</text><path d="M585.0 60h20" stroke="#536980" marker-end="url(#a)"/><rect x="605.0" y="20" width="180.0" height="85" rx="10" fill="#edf4fa" stroke="#aac4d9"/><text x="615.0" y="52" font-size="15">MQTT Internet</text><text x="615.0" y="79" font-size="12">Broker TLS</text><path d="M785.0 60h20" stroke="#536980" marker-end="url(#a)"/><rect x="805.0" y="20" width="180.0" height="85" rx="10" fill="#edf4fa" stroke="#aac4d9"/><text x="815.0" y="52" font-size="15">Backend + SQLite</text><text x="815.0" y="79" font-size="12">REST → Web</text></svg>
+<table><tr><th>Khối</th><th>Nhiệm vụ</th><th>Tình trạng tuần 1</th></tr>
+<tr><td>STM32 + RC522</td><td>Đọc UID, chọn mượn/trả, hiển thị phản hồi</td><td>Thiết kế, chưa chạy phần cứng</td></tr>
+<tr><td>Python gateway + webcam</td><td>Serial, quản lý phiên, xác minh 1:1, MQTT</td><td>Thiết kế</td></tr>
+<tr><td>Backend + SQLite</td><td>Kiểm tra nghiệp vụ, chống lặp, lưu dữ liệu</td><td>SQLite và hàm nghiệp vụ cục bộ đã có</td></tr>
+<tr><td>Web</td><td>Danh sách, lịch sử, đăng ký</td><td>Hợp đồng API dự kiến, chưa làm giao diện</td></tr></table>
+<h2 id="flow">3. Luồng giao dịch và trạng thái</h2>
+<ol><li>Chọn MƯỢN → quét thẻ sinh viên → kiểm tra tài khoản hoạt động.</li><li>Gateway xác minh webcam với hồ sơ của đúng sinh viên đó. Không tìm người trong toàn bộ danh sách. Thất bại hoặc quá 30 giây thì hủy phiên.</li><li>Quét thẻ thiết bị → gateway tạo UUID cho yêu cầu → publish MQTT.</li><li>Backend kiểm tra thẻ, thiết bị bảo trì, lượt mượn đang mở và request_id trong một transaction.</li><li>Backend ghi DB, gửi phản hồi. STM32 chỉ báo thành công khi phản hồi khớp yêu cầu.</li></ol>
+<p>TRẢ → quét thẻ sinh viên → quét thiết bị → kiểm tra có lượt mượn đang mở của người này → cập nhật thời điểm trả. Sinh viên bị khóa vẫn được trả thiết bị đang giữ.</p>
+<pre>IDLE → WAIT_STUDENT → VERIFY_FACE (chỉ mượn) → WAIT_DEVICE → WAIT_SERVER → RESULT → IDLE
+WAIT_SERVER quá 10 giây → UNKNOWN_PENDING → tra kết quả request_id → RESULT
+Mất kết nối → OFFLINE → dừng giao dịch mới → kết nối lại và đối soát</pre>
+<p>UID được chuẩn hóa viết hoa, bỏ dấu cách và dấu hai chấm. UID là mã định danh. Một UID chỉ được gán cho một người hoặc một thiết bị. Cùng request_id và cùng nội dung trả lại kết quả cũ. Nếu đổi nội dung thì từ chối. Yêu cầu lỗi muốn thử lại cần request_id mới.</p>
+<h2 id="database">4. Mô hình dữ liệu đã tạo</h2>
+<pre>students 1 ── 0..1 face_profiles
+students 1 ── N loans N ── 1 devices
+students 1 ── 0..1 rfid_tags 0..1 ── 1 devices
+  (mỗi dòng rfid_tags chỉ thuộc một bên, có CHECK trong SQL)
+requests 1 ── N event_logs
+requests 1 ── 0..1 loans (borrow_request_id hoặc return_request_id)</pre>
+<table><tr><th>Bảng</th><th>Nội dung</th></tr>
+<tr><td>students</td><td>MSSV duy nhất, tên, lớp, trạng thái tài khoản</td></tr>
+<tr><td>devices</td><td>Mã thiết bị duy nhất, tên, cờ bảo trì</td></tr>
+<tr><td>rfid_tags</td><td>UID duy nhất toàn hệ thống, liên kết sinh viên hoặc thiết bị</td></tr>
+<tr><td>face_profiles</td><td>Model, phiên bản, đường dẫn vector đặc trưng riêng tư và thời điểm đồng ý. Bảng đang trống.</td></tr>
+<tr><td>loans</td><td>Người mượn, thiết bị, thời gian mượn/hạn trả/trả, mã yêu cầu, chế độ xác minh</td></tr>
+<tr><td>requests</td><td>Nội dung và kết quả bền vững để chống giao dịch trùng</td></tr>
+<tr><td>event_logs</td><td>Nhật ký nghiệp vụ được chấp nhận hoặc từ chối</td></tr></table>
+<p>View <code>device_status</code> suy ra trạng thái từ lượt mượn đang mở, tránh lưu hai trạng thái dễ lệch nhau. Index duy nhất có điều kiện bảo đảm mỗi thiết bị tối đa một lượt mượn mở. View <code>overdue_loans</code> tính quá hạn theo giờ UTC. Dữ liệu mẫu gồm 3 sinh viên, 5 thiết bị, 8 UID giả, chưa có lịch sử hoặc khuôn mặt.</p>
+<p><a href="database/schema.sql">SQL cấu trúc</a> · <a href="database/seed.sql">SQL mẫu</a> · <a href="database/lab_demo.sqlite3">DB đã tạo</a></p>
+<h2>5. Hợp đồng API và MQTT</h2>
+<p><a href="contracts/openapi.json">OpenAPI JSON</a> định nghĩa endpoint dự kiến cho students, devices, loans, overdue, transactions, tra cứu request và đăng ký khuôn mặt. Có thể nhập vào Postman, các endpoint chưa chạy. <a href="contracts/mqtt.json">MQTT JSON</a> ghi topic, QoS, retain và quy tắc xử lý.</p>
+<pre>lab/station01/request   gateway → server  QoS 1  retain false
+lab/station01/response  server → gateway  QoS 1  retain false
+lab/station01/status    gateway → server  QoS 1  retain true, LWT offline</pre>
+<p>Không truyền ảnh hoặc embedding qua MQTT. Gateway giữ kết quả webcam trong phiên và chỉ gửi yêu cầu sau khi xác minh thành công. Backend chỉ tin gateway đã xác thực và được phân quyền topic. Tuần 1 chưa triển khai kiểm soát truy cập này. HTTP transaction dành cho gateway tin cậy, không để trình duyệt tự gửi cờ xác minh.</p>
+<h2 id="hardware">6. Linh kiện và các bước cần phần cứng</h2>
+<table><tr><th>Món</th><th>Số lượng</th><th>Ghi chú</th></tr>
+<tr><td>RC522 13.56 MHz</td><td>1</td><td>Chọn bản hàn sẵn chân. Nguồn 3.3V.</td></tr>
+<tr><td>Thẻ/tag tương thích RC522, MIFARE Classic S50</td><td>8 cho dữ liệu mẫu, hoặc 5 cho demo tối thiểu</td><td>3 người + 5 thiết bị, hoặc 2 người + 3 thiết bị. Chọn thẻ trắng hoặc móc khóa tùy ý. Trừ số tag đi kèm RC522.</td></tr>
+<tr><td>Dây Dupont cái–cái</td><td>1 dải ít nhất 10 sợi</td><td>Dùng khi header cả hai bên là chân đực. Dây đực–cái chỉ mua nếu cách lắp thực tế cần.</td></tr>
+<tr><td>USB Mini-B có truyền dữ liệu</td><td>1 nếu chưa có</td><td>Nạp STM32 qua ST-LINK.</td></tr>
+<tr><td>USB–UART logic 3.3V + cáp phù hợp</td><td>Dự phòng 1</td><td>Chỉ cần nếu không dùng được đường serial có sẵn hoặc USB CDC. Chưa chốt khi chưa kiểm tra phiên bản board.</td></tr></table>
+<p>Tận dụng board, LCD, LED, nút USER, laptop và webcam sẵn có. Breadboard và buzzer tùy chọn. Không cần camera rời hay module Wi-Fi với kiến trúc laptop gateway.</p>
+<table><tr><th>Mốc cần bạn thao tác</th><th>Việc cần làm</th><th>Bằng chứng để tiếp tục</th></tr>
+<tr><td>Đầu tuần 2</td><td>Cắm board và cáp, kiểm tra nạp LED, xác định revision, chọn serial</td><td>Nạp thành công và laptop nhận HELLO</td></tr>
+<tr><td>Đọc RFID</td><td>Lắp RC522 sau khi đối chiếu đúng sơ đồ board</td><td>Đọc được ít nhất hai UID khác nhau</td></tr>
+<tr><td>Thay dữ liệu giả</td><td>Gán UID thật vào rfid_tags</td><td>Mỗi thẻ khớp đúng người hoặc thiết bị</td></tr>
+<tr><td>Tích hợp webcam</td><td>Cho phép mở webcam, người tham gia đồng ý đăng ký</td><td>Thử chủ thẻ đúng, sai người và không có mặt</td></tr></table>
+<p>Tuần 1 chưa cần cắm board. Chưa ban hành sơ đồ chân lắp thực tế vì chưa xác nhận revision và vị trí header của board. Nạp qua ST-LINK và truyền serial là hai kiểm tra riêng. Chưa cài STM32CubeIDE hoặc thư viện AI trong gói này.</p>
+<h2 id="run">7. Mở và chạy thử</h2>
+<p>Mở thư mục chứa tài liệu này trong terminal. Mã tuần 1 chỉ dùng thư viện chuẩn Python 3.10 trở lên.</p>
+<pre>python demo.py
+python -m unittest discover -s tests -v
+python environment_check.py</pre>
+<p>Demo dùng database tạm, không sửa DB mẫu. Mượn thành công → gửi lặp nhận lại kết quả → người khác mượn bị từ chối → trả sai người bị từ chối → trả đúng thành công. Xác minh luôn được ghi SIMULATED trong demo. Hàm xử lý mặc định từ chối mượn nếu chưa bật rõ chế độ giả lập. Cờ này chỉ dùng cho demo cục bộ.</p>
+<p>Repo lưu SQL, chạy <code>python init_db.py</code> để tạo DB mẫu. Tạo bản mới bằng <code>python init_db.py --db database/my_demo.sqlite3</code>. Lệnh sẽ từ chối nếu file đích đã tồn tại. Có thể mở SQLite bằng DB Browser for SQLite nếu đã có, chưa cần cài công cụ này để chạy demo.</p>
+<h2 id="plan">8. Công việc còn lại</h2>
+<p>Tuần 2 làm LED, serial HELLO, RC522 và Python nhận UID. Tuần 3 làm gateway, MQTT Internet, backend thật và giao dịch hai chiều. Tuần 4 tích hợp webcam 1:1, web danh sách/lịch sử và kiểm thử. Tuần 5 nếu có dành cho sửa lỗi, tài liệu, video và đóng gói.</p>
+<p>Thử tương thích thư viện AI trong môi trường ảo riêng trước khi chọn phiên bản Python cho toàn dự án. Chưa cài DeepFace hoặc PySerial, chưa kiểm tra webcam, STM32CubeIDE, cổng COM hay driver. Các phần này cần xử lý tại bước triển khai tương ứng.</p>
+<h2>9. Nội dung báo cáo tiến độ có thể dùng</h2>
+<blockquote>Em đã hoàn thành thiết kế kiến trúc hệ thống STM32 kết nối Internet qua laptop và quy trình mượn–trả kết hợp xác minh khuôn mặt. Em đã tạo cơ sở dữ liệu SQLite với dữ liệu mẫu và kiểm thử nghiệp vụ mượn–trả bằng UID giả lập. Bước tiếp theo em sẽ tích hợp STM32, đầu đọc RFID và webcam với phần mềm.</blockquote>
+<p><a href="verification.txt">Kết quả kiểm thử đã chạy</a> · Chạy python environment_check.py để kiểm tra môi trường hiện tại</p>
+<footer>Tham chiếu phần cứng đã kiểm tra trong phiên trước · <a href="https://www.st.com/en/evaluation-tools/32f429idiscovery.html">ST Discovery</a> · <a href="https://www.st.com/resource/en/schematic_pack/mb1075-f429i-e01_schematic.pdf">Sơ đồ MB1075 E01</a> · <a href="https://hshop.vn/mach-rfid-rc522-nfc-13-56mhz">Module RC522</a>. Gói không chứa dữ liệu sinh trắc học hoặc thông tin người thật.</footer>
+</main></html>
