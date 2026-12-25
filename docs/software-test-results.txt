@@ -1,0 +1,68 @@
+python -m unittest discover -s tests -v
+EVENT {"type": "card", "uid": "A1000001", "action": "BORROW"}
+LOCAL_LOOKUP {"kind": "STUDENT", "name": "Sinh viên demo A"}
+EVENT {"type": "card", "uid": "FFFFFFFF", "action": "BORROW"}
+LOCAL_LOOKUP {"kind": "UNKNOWN"}
+C:\Documents\Github\IoT-Lab-Equipment\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_api_and_permissions (test_backend.FullBackend.test_api_and_permissions) ... ok
+test_disabled_can_return (test_backend.FullBackend.test_disabled_can_return) ... ok
+test_encryption_bounds (test_backend.FullBackend.test_encryption_bounds) ... ok
+test_encryption_rejects_other_key (test_backend.FullBackend.test_encryption_rejects_other_key) ... ok
+test_exact_retry (test_backend.FullBackend.test_exact_retry) ... ok
+test_expired_proof (test_backend.FullBackend.test_expired_proof) ... ok
+test_live_borrow_return (test_backend.FullBackend.test_live_borrow_return) ... ok
+test_missing_proof_rejected (test_backend.FullBackend.test_missing_proof_rejected) ... ok
+test_model_blank_frame (test_backend.FullBackend.test_model_blank_frame) ... [ WARN:0@0.033] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@0.125] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+ok
+test_model_consent (test_backend.FullBackend.test_model_consent) ... ok
+test_model_invalid_frame (test_backend.FullBackend.test_model_invalid_frame) ... ok
+test_no_bypass_by_boolean (test_backend.FullBackend.test_no_bypass_by_boolean) ... ok
+test_one_time_proof (test_backend.FullBackend.test_one_time_proof) ... ok
+test_overdue_view (test_backend.FullBackend.test_overdue_view) ... ok
+test_public_routes_cannot_write (test_backend.FullBackend.test_public_routes_cannot_write) ... ok
+test_registration_duplicate_keeps_old (test_backend.FullBackend.test_registration_duplicate_keeps_old) ... ok
+test_session_station (test_backend.FullBackend.test_session_station) ... ok
+test_unknown_proof (test_backend.FullBackend.test_unknown_proof) ... ok
+test_wrong_person (test_backend.FullBackend.test_wrong_person) ... ok
+test_wrong_station (test_backend.FullBackend.test_wrong_station) ... ok
+test_encrypted_roundtrip_duplicate_return (test_mqtt_integration.MqttIntegration.test_encrypted_roundtrip_duplicate_return) ... ok
+test_command_transport (test_pyserial.PySerialLoopback.test_command_transport) ... ok
+test_json_line_over_transport (test_pyserial.PySerialLoopback.test_json_line_over_transport) ... ok
+test_duplicate_rolls_back (test_register_tag.RegisterTag.test_duplicate_rolls_back) ... ok
+test_replace_tag (test_register_tag.RegisterTag.test_replace_tag) ... ok
+test_bad_uid (test_serial.SerialProtocol.test_bad_uid) ... ok
+test_commands (test_serial.SerialProtocol.test_commands) ... ok
+test_fragmented_frame (test_serial.SerialProtocol.test_fragmented_frame) ... ok
+test_invalid_json_recovers (test_serial.SerialProtocol.test_invalid_json_recovers) ... ok
+test_lookup_and_no_transactions (test_serial.SerialProtocol.test_lookup_and_no_transactions) ... ok
+test_missing_db_not_created (test_serial.SerialProtocol.test_missing_db_not_created) ... ok
+test_multiple_frames (test_serial.SerialProtocol.test_multiple_frames) ... ok
+test_overflow_recovers (test_serial.SerialProtocol.test_overflow_recovers) ... ok
+test_uid_lengths (test_serial.SerialProtocol.test_uid_lengths) ... ok
+test_unknown_event (test_serial.SerialProtocol.test_unknown_event) ... ok
+test_borrow_return (test_workflow.Workflow.test_borrow_return) ... ok
+test_changed_duplicate (test_workflow.Workflow.test_changed_duplicate) ... ok
+test_concurrent_borrow (test_workflow.Workflow.test_concurrent_borrow) ... ok
+test_disabled (test_workflow.Workflow.test_disabled) ... ok
+test_double_borrow (test_workflow.Workflow.test_double_borrow) ... ok
+test_duplicate (test_workflow.Workflow.test_duplicate) ... ok
+test_face_required_by_default (test_workflow.Workflow.test_face_required_by_default) ... ok
+test_integrity (test_workflow.Workflow.test_integrity) ... ok
+test_invalid_action (test_workflow.Workflow.test_invalid_action) ... ok
+test_maintenance (test_workflow.Workflow.test_maintenance) ... ok
+test_no_overwrite (test_workflow.Workflow.test_no_overwrite) ... ok
+test_return_without_loan (test_workflow.Workflow.test_return_without_loan) ... ok
+test_unknown_tags (test_workflow.Workflow.test_unknown_tags) ... ok
+test_wrong_returner (test_workflow.Workflow.test_wrong_returner) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 2.970s
+
+OK
+
+
+python firmware/build.py
+   text	   data	    bss	    dec	    hex	filename
+   9468	     80	 153780	 163328	  27e00	C:\Documents\Github\IoT-Lab-Equipment\firmware\build\station.elf

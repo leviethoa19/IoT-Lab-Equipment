@@ -45,12 +45,15 @@
   "host_commands": [
     "PING\n",
     "OK\n",
-    "ERROR\n"
+    "ERROR\n",
+    "DISPLAY <state>\n",
+    "DIAG\n"
   ],
   "notes": [
     "OK means known UID in diagnostic week 2, never a successful loan.",
     "Firmware startup sends hello once. Gateway sends PING on connection, so PONG is sufficient if hello was missed.",
     "Remove card for more than 600 ms before rescanning. Multiple-card collision is rejected.",
-    "Driver is compiled but not validated against a physical reader."
+    "Driver is compiled but not validated against a physical reader.",
+    "DISPLAY updates onboard LCD, DIAG returns reader registers as a reader event."
   ]
 }

@@ -1,10 +1,11 @@
 {
   "compiler": "arm-none-eabi-gcc.exe (xPack GNU Arm Embedded GCC x86_64) 14.2.1 20241119",
-  "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5932\t     80\t    168\t   6180\t   1824\tC:\\Documents\\Github\\IoT-Lab-Equipment\\firmware\\build\\station.elf\n",
-  "hardware_tested": false,
+  "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   9468\t     80\t 153780\t 163328\t  27e00\tC:\\Documents\\Github\\IoT-Lab-Equipment\\firmware\\build\\station.elf\n",
+  "hardware_tested": true,
   "files": {
-    "station.bin": "9f1452fde99445e528debbb437bafbdb7aa253403b1e3a710429436a435dd11e",
-    "station.elf": "91a2644027f39f1e38e44f821535590e4487b3a2158cc89051d90a148abb96c1",
-    "station.hex": "c8dfa329b887598f997f46833ec3e9ecaf4c87d7f3ada2ab25d45e0440dbdb2f"
-  }
+    "station.bin": "cf216f9ac09680de358110e14d505eb7472ee01e0602e77eb43ca6dc66a72aa4",
+    "station.elf": "7994a4d3de590163c26a6ab40b5b4efa9e97b4e9e9a3aa159288347b3af0394f",
+    "station.hex": "29fafda7a35a214bb832124a5ffa0862bf4b372a339dbe7484ab70bc2b842032"
+  },
+  "validation": "Flashed and verified, reader stable 10/10 after RST moved PD3 to PD2, user confirmed Internet borrowing/return with LEDs and LCD."
 }

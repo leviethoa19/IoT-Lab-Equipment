@@ -1,55 +1,42 @@
-# IoT Lab Equipment Management
+# LabLink — quản lý mượn–trả thiết bị phòng thực hành
 
-Hệ thống quản lý mượn–trả thiết bị phòng thực hành bằng STM32F429I-DISC1, RFID và webcam laptop.
+STM32F429I-DISC1 + RC522 + webcam laptop + MQTT + FastAPI + SQLite.
 
-## Tiến độ tuần 1
+## Chạy ứng dụng
 
-- Thiết kế kiến trúc, nghiệp vụ, cơ sở dữ liệu và kế hoạch phần cứng trong [hồ sơ thiết kế](BAT_DAU_TAI_DAY.html). Tải hoặc clone repo rồi mở file HTML bằng trình duyệt.
-- SQLite với 3 sinh viên, 5 thiết bị và 8 UID mẫu, được tạo từ SQL.
-- Mô phỏng mượn–trả và chống xử lý trùng yêu cầu.
-- 14 bài kiểm thử, hợp đồng API và thiết kế MQTT.
+Trên laptop đã thiết lập, chạy **START_LAB.cmd** rồi mở http://127.0.0.1:8000 trong Chrome hoặc Edge. Không chạy gateway tuần 2 đồng thời vì sẽ tranh COM5. Cài mới bằng INSTALL_LAB.cmd, cần Python và kết nối Internet để tải dependencies/model.
 
-## Chạy thử
+## Chức năng
 
-Cần Python 3.10 trở lên. Chỉ dùng thư viện chuẩn, chưa cần cắm phần cứng.
+- RFID nhận diện sinh viên và tag thiết bị, hoặc chọn thiết bị trên web khi chỉ có một thẻ.
+- Xác minh khuôn mặt 1:1 bằng YuNet/SFace, chỉ lưu vector trên laptop.
+- Mượn, trả, chống mượn trùng, chống ghi trùng request, đối soát khi mất mạng.
+- Dashboard, danh mục thiết bị/sinh viên, lịch sử, quá hạn và xuất CSV.
+- LCD và LED trên board, gateway serial, MQTT Internet có TLS và mã hóa nội dung.
 
-```powershell
-python init_db.py
-python demo.py
-python -m unittest discover -s tests -v
-```
+## Tài liệu
 
-`init_db.py` tạo `database/lab_demo.sqlite3` và từ chối ghi đè file đã tồn tại. `demo.py` dùng DB tạm riêng. DB nhị phân được loại khỏi Git, cấu trúc và dữ liệu mẫu có trong `database/schema.sql` và `database/seed.sql`.
+- [Vận hành và cài đặt](docs/OPERATIONS.md)
+- [Kiến trúc và cơ sở dữ liệu](docs/ARCHITECTURE.md)
+- [Trạng thái nghiệm thu có bằng chứng](docs/VALIDATION.md)
+- [Báo cáo triển khai](docs/REPORT.md)
+- [Kịch bản bảo vệ](docs/DEFENSE.md)
+- [Hướng dẫn đấu nối và thử tuần 2](docs/WEEK2.md)
+- [Hồ sơ tuần 1](BAT_DAU_TAI_DAY.html), tài liệu lịch sử thiết kế
 
-## Kiến trúc dự kiến
-
-RC522 → STM32 → serial → Python gateway + webcam → MQTT Internet → backend + SQLite → web.
-
-Gateway và backend có thể chạy trên cùng laptop khi phát triển. Webcam dùng để xác minh 1:1 theo chủ thẻ khi mượn.
-
-## Giới hạn hiện tại
-
-Demo nghiệp vụ tuần 1 vẫn dùng UID và xác minh khuôn mặt giả lập. Tuần 2 đã có firmware biên dịch và gateway serial, chưa thử board hoặc đầu đọc thật. Chưa triển khai MQTT Internet, HTTP server, web quản lý và AI thật.
-
-Hạn trả mặc định 7 ngày. Khi trả yêu cầu đúng người mượn, chưa yêu cầu webcam. Không đưa ảnh, vector khuôn mặt, mật khẩu, token hoặc database có dữ liệu cá nhân vào Git.
-
-## Bước cần phần cứng
-
-Tuần 2 cần kết nối STM32 để nạp chương trình và kiểm tra serial HELLO, sau đó mới nối RC522. Chưa chốt vị trí chân lắp thực tế khi chưa xác nhận revision board.
-
-## Tiến độ tuần 2
-
-[Hướng dẫn phần mềm, kết nối và nghiệm thu tuần 2](docs/WEEK2.md).
-
-- Firmware CMSIS cho STM32F429ZI, HSI 16 MHz, UART 115200, RC522 qua SPI4 PE2/PE5/PE6, CS PE4, RST PD2.
-- Driver đọc UID, nút USER đổi chế độ, LED và phản hồi serial.
-- Python gateway đọc JSON-lines, tra UID trong DB và phản hồi OK/ERROR để kiểm tra đường truyền. Không tạo giao dịch.
-- Binary được tạo tại `firmware/build/`, không đưa lên Git. Build bằng `python firmware/build.py`.
-- Phần LCD và nghiệm thu trên phần cứng còn chờ. Chưa nạp thay chương trình đang có trên board.
+## Kiểm thử
 
 ```powershell
-.venv/Scripts/python.exe -m gateway.main --simulate
-.venv/Scripts/python.exe -m gateway.main --list-ports
+.venv/Scripts/python.exe -m unittest discover -s tests -v
+python firmware/build.py
 ```
 
-Công cụ Windows x64 portable được chuẩn bị bằng `python tools/setup_tools.py`, PySerial bằng `python -m pip install -r gateway/requirements.txt` trong môi trường ảo.
+Nguồn CMSIS và init ILI9341 được giữ kèm license trong firmware/vendor. Models chính thức tải bằng tools/setup_models.py, có SHA256 và nguồn trong models/manifest.json. Firmware build vào firmware/build, thư mục này không commit.
+
+## MQTT
+
+Mặc định của máy cài mới là broker cục bộ, chỉ bind 127.0.0.1. Máy demo hiện tại dùng broker Internet đã được chủ project cho phép. Để chọn EMQX test chạy `.venv/Scripts/python.exe tools/set_broker.py emqx-test` rồi khởi động lại. Không gửi thông tin thật tới broker mới khi chưa có sự đồng ý của người tham gia. Không gửi ảnh hoặc vector khuôn mặt qua MQTT.
+
+## Dữ liệu riêng tư
+
+.env, SQLite có dữ liệu thật, private_faces và các bản sao lưu Flash không đưa lên Git. Chạy python init_db.py để tạo dữ liệu mẫu mới nếu chưa có DB. Bản demo chưa có chống giả mạo bằng ảnh/video. Xem VALIDATION.md để biết hạng mục đã thử thật và hạng mục còn chờ.

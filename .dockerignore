@@ -1,0 +1,12 @@
+.git
+.env
+.venv
+.tools
+.backups
+.runtime
+private_faces
+models/*.onnx
+database/*.sqlite3*
+__pycache__
+**/__pycache__
+firmware/build

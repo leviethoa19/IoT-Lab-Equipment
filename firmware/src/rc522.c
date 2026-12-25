@@ -67,3 +67,5 @@ int rc522_uid(uint8_t uid[10],uint8_t *length) {
  }
  return 0;
 }
+
+void rc522_debug(uint8_t out[6]){out[0]=rd(VERSION);out[1]=rd(TXCONTROL);out[2]=rd(ERROR);out[3]=rd(COMMIRQ);out[4]=rd(FRAMING);out[5]=rd(CONTROL);}

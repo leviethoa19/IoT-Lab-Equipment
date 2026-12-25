@@ -9,3 +9,8 @@ private_faces/
 firmware/build/
 .backups/
 *.log
+
+models/*.onnx
+*.sqlite3-wal
+*.sqlite3-shm
+.runtime/

@@ -1,332 +1,769 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Lab Equipment API — hợp đồng dự kiến tuần 1",
-    "version": "0.1.0",
-    "description": "Chưa triển khai HTTP server. Chỉ có services.py chạy cục bộ. POST /transactions chỉ dành cho gateway tin cậy. Xác minh thật phải gắn với phiên giao dịch phía gateway, không nhận face_verified từ trình duyệt."
+    "title": "LabLink — Quản lý thiết bị phòng thực hành",
+    "version": "1.0.0"
   },
-  "servers": [
-    {
-      "url": "http://127.0.0.1:8000"
-    }
-  ],
   "paths": {
-    "/students": {
+    "/": {
       "get": {
-        "summary": "GET /students — dự kiến",
+        "summary": "Home",
+        "operationId": "home__get",
         "responses": {
           "200": {
-            "description": "Thành công"
-          },
-          "400": {
-            "description": "Dữ liệu sai"
-          },
-          "401": {
-            "description": "Chưa xác thực"
-          }
-        }
-      },
-      "post": {
-        "summary": "POST /students — dự kiến",
-        "responses": {
-          "200": {
-            "description": "Thành công"
-          },
-          "400": {
-            "description": "Dữ liệu sai"
-          },
-          "401": {
-            "description": "Chưa xác thực"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "student_code": {
-                    "type": "string"
-                  },
-                  "full_name": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "student_code",
-                  "full_name"
-                ]
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
               }
             }
           }
         }
       }
     },
-    "/devices": {
+    "/api/state": {
       "get": {
-        "summary": "GET /devices — dự kiến",
+        "summary": "State",
+        "operationId": "state_api_state_get",
         "responses": {
           "200": {
-            "description": "Thành công"
-          },
-          "400": {
-            "description": "Dữ liệu sai"
-          },
-          "401": {
-            "description": "Chưa xác thực"
-          }
-        }
-      },
-      "post": {
-        "summary": "POST /devices — dự kiến",
-        "responses": {
-          "200": {
-            "description": "Thành công"
-          },
-          "400": {
-            "description": "Dữ liệu sai"
-          },
-          "401": {
-            "description": "Chưa xác thực"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "device_code": {
-                    "type": "string"
-                  },
-                  "name": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "device_code",
-                  "name"
-                ]
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           }
-        }
-      }
-    },
-    "/loans": {
-      "get": {
-        "summary": "GET /loans — dự kiến",
-        "responses": {
-          "200": {
-            "description": "Thành công"
-          },
-          "400": {
-            "description": "Dữ liệu sai"
-          },
-          "401": {
-            "description": "Chưa xác thực"
-          }
-        }
-      }
-    },
-    "/overdue": {
-      "get": {
-        "summary": "GET /overdue — dự kiến",
-        "responses": {
-          "200": {
-            "description": "Thành công"
-          },
-          "400": {
-            "description": "Dữ liệu sai"
-          },
-          "401": {
-            "description": "Chưa xác thực"
-          }
-        }
-      }
-    },
-    "/requests/{request_id}": {
-      "get": {
-        "summary": "GET /requests/{request_id} — dự kiến",
-        "responses": {
-          "200": {
-            "description": "Thành công"
-          },
-          "400": {
-            "description": "Dữ liệu sai"
-          },
-          "401": {
-            "description": "Chưa xác thực"
-          }
         },
-        "parameters": [
+        "security": [
           {
-            "name": "request_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
+            "LabSession": []
           }
         ]
       }
     },
-    "/transactions": {
-      "post": {
-        "summary": "POST /transactions — dự kiến",
+    "/api/ports": {
+      "get": {
+        "summary": "Ports",
+        "operationId": "ports_api_ports_get",
         "responses": {
           "200": {
-            "description": "Thành công",
+            "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TransactionResponse"
-                }
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/serial": {
+      "post": {
+        "summary": "Serial Attach",
+        "operationId": "serial_attach_api_serial_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Data"
               }
             }
           },
-          "400": {
-            "description": "Dữ liệu sai"
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
           },
-          "401": {
-            "description": "Chưa xác thực"
-          },
-          "409": {
-            "description": "request_id đã dùng cho payload khác"
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
           }
         },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/session": {
+      "post": {
+        "summary": "Session",
+        "operationId": "session_api_session_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Data"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/students": {
+      "get": {
+        "summary": "Students",
+        "operationId": "students_api_students_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Student Create",
+        "operationId": "student_create_api_students_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Data"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/devices": {
+      "get": {
+        "summary": "Devices",
+        "operationId": "devices_api_devices_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Device Create",
+        "operationId": "device_create_api_devices_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Data"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/tags": {
+      "post": {
+        "summary": "Tag Register",
+        "operationId": "tag_register_api_tags_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Data"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/devices/{device_id}/select": {
+      "post": {
+        "summary": "Select",
+        "operationId": "select_api_devices__device_id__select_post",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Device Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/devices/{device_id}/maintenance": {
+      "post": {
+        "summary": "Maintenance",
+        "operationId": "maintenance_api_devices__device_id__maintenance_post",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Device Id"
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TransactionRequest"
+                "type": "object",
+                "additionalProperties": true,
+                "title": "Data"
               }
             }
           }
-        }
-      }
-    },
-    "/students/{student_id}/face-enrollment": {
-      "post": {
-        "summary": "POST /students/{student_id}/face-enrollment — dự kiến",
+        },
         "responses": {
           "200": {
-            "description": "Thành công"
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
           },
-          "400": {
-            "description": "Dữ liệu sai"
-          },
-          "401": {
-            "description": "Chưa xác thực"
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
           }
         },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/faces/{student_id}/enroll": {
+      "post": {
+        "summary": "Enroll",
+        "operationId": "enroll_api_faces__student_id__enroll_post",
         "parameters": [
           {
             "name": "student_id",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "title": "Student Id"
             }
           }
         ],
-        "description": "Bắt đầu phiên đăng ký tại gateway. Không truyền ảnh hoặc embedding qua MQTT. Chưa chọn thư viện AI ở tuần 1.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "properties": {
-                  "consent": {
-                    "type": "boolean",
-                    "const": true
-                  }
-                },
-                "required": [
-                  "consent"
-                ]
+                "additionalProperties": true,
+                "title": "Data"
               }
             }
           }
-        }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/faces/{student_id}": {
+      "delete": {
+        "summary": "Remove Face",
+        "operationId": "remove_face_api_faces__student_id__delete",
+        "parameters": [
+          {
+            "name": "student_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Student Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/face/verify": {
+      "post": {
+        "summary": "Verify",
+        "operationId": "verify_api_face_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Data"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/loans": {
+      "get": {
+        "summary": "Loans",
+        "operationId": "loans_api_loans_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/overdue": {
+      "get": {
+        "summary": "Overdue",
+        "operationId": "overdue_api_overdue_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/statistics": {
+      "get": {
+        "summary": "Statistics",
+        "operationId": "statistics_api_statistics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/events": {
+      "get": {
+        "summary": "Events",
+        "operationId": "events_api_events_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/export.csv": {
+      "get": {
+        "summary": "Export",
+        "operationId": "export_api_export_csv_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
+      }
+    },
+    "/api/requests/{request_id}": {
+      "get": {
+        "summary": "Request Status",
+        "operationId": "request_status_api_requests__request_id__get",
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Request Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "LabSession": []
+          }
+        ]
       }
     }
   },
   "components": {
     "schemas": {
-      "TransactionRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "request_id",
-          "station_id",
-          "action",
-          "student_uid",
-          "device_uid"
-        ],
+      "HTTPValidationError": {
         "properties": {
-          "request_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "station_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "student_uid": {
-            "type": "string",
-            "minLength": 1
-          },
-          "device_uid": {
-            "type": "string",
-            "minLength": 1
-          },
-          "action": {
-            "type": "string",
-            "enum": [
-              "BORROW",
-              "RETURN"
-            ]
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
           }
-        }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
       },
-      "TransactionResponse": {
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
         "type": "object",
         "required": [
-          "request_id",
-          "success",
-          "code"
+          "loc",
+          "msg",
+          "type"
         ],
-        "properties": {
-          "request_id": {
-            "type": "string"
-          },
-          "success": {
-            "type": "boolean"
-          },
-          "code": {
-            "type": "string"
-          },
-          "verification_mode": {
-            "type": "string"
-          }
-        }
+        "title": "ValidationError"
       }
     },
     "securitySchemes": {
-      "bearerAuth": {
-        "type": "http",
-        "scheme": "bearer"
+      "LabSession": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Lab-Token",
+        "description": "Read session token from localhost home page or use Postman Home request."
       }
     }
-  },
-  "security": [
-    {
-      "bearerAuth": []
-    }
-  ]
+  }
 }

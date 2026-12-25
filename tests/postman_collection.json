@@ -1,0 +1,231 @@
+{
+  "info": {
+    "name": "LabLink API — local demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run the Home request first to obtain an app-session token. Read-only collection by default, webcam and transactions tested through UI."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "lab_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Home — obtain session token",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Home OK', () => pm.response.to.have.status(200));",
+              "const match = pm.response.text().match(/name=\"lab-token\" content=\"([^\"]+)/);",
+              "if (match) pm.collectionVariables.set('lab_token', match[1]);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET state",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/state",
+        "header": [
+          {
+            "key": "X-Lab-Token",
+            "value": "{{lab_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ports",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/ports",
+        "header": [
+          {
+            "key": "X-Lab-Token",
+            "value": "{{lab_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET students",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/students",
+        "header": [
+          {
+            "key": "X-Lab-Token",
+            "value": "{{lab_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET devices",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/devices",
+        "header": [
+          {
+            "key": "X-Lab-Token",
+            "value": "{{lab_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET loans",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/loans",
+        "header": [
+          {
+            "key": "X-Lab-Token",
+            "value": "{{lab_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET overdue",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/overdue",
+        "header": [
+          {
+            "key": "X-Lab-Token",
+            "value": "{{lab_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET statistics",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/statistics",
+        "header": [
+          {
+            "key": "X-Lab-Token",
+            "value": "{{lab_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET events",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/events",
+        "header": [
+          {
+            "key": "X-Lab-Token",
+            "value": "{{lab_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Optional backend-only container for reproducing API logic, not USB access on Windows.
+# Native START_LAB.cmd is the supported hardware demo workflow.
+services:
+  lab:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      LAB_CONTAINER: "1"
+    volumes:
+      - ./database:/app/database
+      - ./private_faces:/app/private_faces
+      - ./models:/app/models
