@@ -40,3 +40,7 @@ Mặc định của máy cài mới là broker cục bộ, chỉ bind 127.0.0.1.
 ## Dữ liệu riêng tư
 
 .env, SQLite có dữ liệu thật, private_faces và các bản sao lưu Flash không đưa lên Git. Chạy python init_db.py để tạo dữ liệu mẫu mới nếu chưa có DB. Bản demo chưa có chống giả mạo bằng ảnh/video. Xem VALIDATION.md để biết hạng mục đã thử thật và hạng mục còn chờ.
+
+## Quản lý sinh viên
+
+Đã có Sửa thông tin, Gán/thay thẻ, Hủy gán thẻ và Xóa khuôn mặt riêng biệt. Xem [hướng dẫn quản lý sinh viên](docs/STUDENT_MANAGEMENT.md). Tổng bộ kiểm thử hiện tại 66 test đạt.

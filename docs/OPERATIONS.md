@@ -56,3 +56,7 @@ Database chứa UID thật và lịch sử được loại khỏi Git. Dừng �
 ## Docker Compose
 
 Compose là tùy chọn chạy backend/API phục vụ tái lập, chưa được kiểm thử trên máy này vì chưa có Docker. Nó không thay cho workflow native có USB trên Windows. Cổng web container chỉ publish tới 127.0.0.1, không mount .env. Mặc định LAB_CONTAINER tắt serial và MQTT. Webcam vẫn cần trình duyệt ở laptop, không dùng camera trong container. Dùng START_LAB.cmd để demo phần cứng hoàn chỉnh.
+
+## Sửa sinh viên hoặc đổi thẻ
+
+Vào Sinh viên để dùng Sửa thông tin, Thay thẻ hoặc Hủy gán thẻ. Xóa khuôn mặt chỉ xóa vector đã đăng ký, không xóa tài khoản hoặc lịch sử. Hướng dẫn chi tiết trong STUDENT_MANAGEMENT.md.

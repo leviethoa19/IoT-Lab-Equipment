@@ -10,6 +10,7 @@ from .db import connect,migrate
 from .faces import FaceService,FaceError
 from .station import Station
 from .bus import MqttBus
+from .student_admin import StudentAdmin,install_routes
 from services import process
 ROOT=Path(__file__).resolve().parents[1]
 def create_app(db=None,start_hardware=True):
@@ -95,6 +96,8 @@ def create_app(db=None,start_hardware=True):
   if not code or not name or max(len(code),len(name))>100:raise ValueError('INVALID_STUDENT')
   with connect(db) as c:
    cur=c.execute('INSERT INTO students(student_code,full_name,class_name) VALUES(?,?,?)',(code,name,str(data.get('class_name',''))[:100]));return {'id':cur.lastrowid}
+ student_admin=StudentAdmin(db,station)
+ install_routes(app,auth,student_admin)
  @app.get('/api/devices',dependencies=[Depends(auth)])
  def devices():return read('SELECT d.*,t.uid,s.full_name AS borrower FROM device_status d LEFT JOIN rfid_tags t ON t.device_id=d.id LEFT JOIN students s ON s.id=d.student_id ORDER BY d.id')
  @app.post('/api/devices',dependencies=[Depends(auth)])
@@ -105,13 +108,7 @@ def create_app(db=None,start_hardware=True):
    cur=c.execute('INSERT INTO devices(device_code,name) VALUES(?,?)',(code,name));return {'id':cur.lastrowid}
  @app.post('/api/tags',dependencies=[Depends(auth)])
  def tag_register(data:dict):
-  from gateway.protocol import UID
-  uid=str(data.get('uid','')).upper().replace(' ','').replace(':','');kind=data.get('kind');owner=int(data.get('owner_id',0))
-  if not UID.fullmatch(uid) or kind not in ('student','device'):raise ValueError('INVALID_TAG')
-  column='student_id' if kind=='student' else 'device_id'
-  with connect(db) as c:
-   c.execute(f'DELETE FROM rfid_tags WHERE {column}=?',(owner,));c.execute(f'INSERT INTO rfid_tags(uid,{column}) VALUES(?,?)',(uid,owner))
-  return {'registered':True}
+  return student_admin.assign(data.get('kind'),data.get('owner_id'),data.get('uid'))
  @app.post('/api/devices/{device_id}/select',dependencies=[Depends(auth)])
  def select(device_id:int):station.select_device(device_id);return station.view()
  @app.post('/api/devices/{device_id}/maintenance',dependencies=[Depends(auth)])
@@ -128,9 +125,12 @@ def create_app(db=None,start_hardware=True):
   faces.enroll(student_id,data.get('images',[]),True);event('enrollment','Đã đăng ký hồ sơ khuôn mặt');return {'enrolled':True}
  @app.delete('/api/faces/{student_id}',dependencies=[Depends(auth)])
  def remove_face(student_id:int):
-  faces.delete(student_id)
   with station.lock:
-   if station.student and station.student['id']==student_id and not station.pending:station.reset()
+   with connect(db) as c:
+    if not c.execute('SELECT 1 FROM students WHERE id=?',(student_id,)).fetchone():raise HTTPException(404,'UNKNOWN_STUDENT')
+    student_admin.guard(c,'student',student_id)
+   faces.delete(student_id)
+   student_admin.reset_current(student_id)
   return {'deleted':True}
  @app.post('/api/face/verify',dependencies=[Depends(auth)])
  def verify(data:dict):return {'verified':True,'score':station.verify(data.get('image',''))}

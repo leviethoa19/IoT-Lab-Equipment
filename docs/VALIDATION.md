@@ -24,3 +24,7 @@
 - Docker Compose chưa chạy do chưa có Docker trên máy.
 
 Kết quả trên phân biệt kiểm thử tự động với nghiệm thu phần cứng thật. Các giới hạn còn lại không được tính là đã đánh giá.
+
+## Bổ sung quản lý sinh viên
+
+Tổng bộ kiểm thử hiện tại 66 test đạt, gồm 17 test mới cho sửa thông tin và vòng đời gán thẻ. Đã kiểm tra biểu mẫu Sửa thông tin và các nút thao tác trên UI thật. Không dùng hồ sơ thật để thử xóa hoặc hủy gán.
