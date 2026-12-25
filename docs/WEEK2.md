@@ -4,7 +4,7 @@ Phần mềm đã có firmware biên dịch cho STM32F429ZI, gateway serial và 
 
 ## Chạy phần mềm trước khi lắp
 
-Mở terminal tại thư mục repo `C:\Documents\Github\IoT-Lab-Equipment`.
+Mở terminal tại thư mục repo `C:\Users\OS\Documents\GitHub\IoT-Lab-Equipment`.
 
 ```powershell
 .venv/Scripts/python.exe -m gateway.main --simulate
