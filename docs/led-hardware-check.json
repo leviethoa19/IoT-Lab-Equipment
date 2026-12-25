@@ -1,0 +1,12 @@
+{
+  "OK": {
+    "odr_active": "0x2000",
+    "odr_after_timeout": "0x0",
+    "serial": "{\"type\":\"ack\",\"command\":\"OK\"}\n"
+  },
+  "ERROR": {
+    "odr_active": "0x4000",
+    "odr_after_timeout": "0x0",
+    "serial": "{\"type\":\"ack\",\"command\":\"ERROR\"}\n"
+  }
+}

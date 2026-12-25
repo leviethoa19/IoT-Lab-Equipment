@@ -12,7 +12,8 @@ int main(void) {
  board_init();serial_send("{\"type\":\"hello\",\"board\":\"STM32F429I-DISC1\",\"protocol\":1}\n");
  uint8_t version=rc522_init();char line[120];
  snprintf(line,sizeof line,"{\"type\":\"reader\",\"version\":%u,\"connected\":%s}\n",version,(version&&version!=255)?"true":"false");serial_send(line);
- uint32_t poll=ticks,blink=ticks,last_seen=ticks,button_changed=ticks;int present=0,mode=0,button_last=0,button_stable=0;
+ if(!version||version==255)led_result(0);
+ uint32_t poll=ticks,last_seen=ticks,button_changed=ticks;int present=0,mode=0,button_last=0,button_stable=0;
  char input[32];unsigned used=0;int overflow=0;
  for(;;) {
   int ch=serial_get();
@@ -21,7 +22,7 @@ int main(void) {
    if(ch=='\n') {if(!overflow){input[used]=0;command(input);}else serial_send("{\"type\":\"error\",\"code\":\"LINE_OVERFLOW\"}\n");used=0;overflow=0;}
    else if(ch!='\r') {if(used<sizeof(input)-1&&!overflow)input[used++]=(char)ch;else overflow=1;}
   }
-  if(ticks-blink>=1000){GPIOG->ODR^=1U<<13;blink=ticks;}
+  led_update();
   int button=(GPIOA->IDR&1)!=0;
   if(button!=button_last){button_changed=ticks;button_last=button;}
   if(button!=button_stable&&ticks-button_changed>=40){button_stable=button;if(button){mode=!mode;serial_send(mode?"{\"type\":\"mode\",\"action\":\"RETURN\"}\n":"{\"type\":\"mode\",\"action\":\"BORROW\"}\n");}}
@@ -30,6 +31,7 @@ int main(void) {
    if(version&&version!=255&&rc522_uid(uid,&len)) {
     last_seen=ticks;
     if(!present) {
+     led_result(1); /* Local UID read feedback, independent of laptop. */
      char hex[21];static const char digits[]="0123456789ABCDEF";
      for(unsigned i=0;i<len;i++){hex[i*2]=digits[uid[i]>>4];hex[i*2+1]=digits[uid[i]&15];}hex[len*2]=0;
      snprintf(line,sizeof line,"{\"type\":\"card\",\"uid\":\"%s\",\"action\":\"%s\"}\n",hex,mode?"RETURN":"BORROW");serial_send(line);present=1;

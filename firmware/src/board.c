@@ -1,5 +1,7 @@
 #include "board.h"
 volatile uint32_t ticks;
+static uint32_t led_started,led_duration;
+static int led_active;
 uint32_t SystemCoreClock=16000000U;
 static volatile uint8_t rx_buffer[128],rx_head,rx_tail,rx_error;
 void USART1_IRQHandler(void) {
@@ -47,9 +49,15 @@ int serial_get(void) {
  if(rx_tail==rx_head)return -1;
  uint8_t b=rx_buffer[rx_tail];rx_tail=(rx_tail+1U)&127U;return b;
 }
+void led_update(void) {
+ if(led_active && (uint32_t)(ticks-led_started)>=led_duration) {
+  GPIOG->BSRR=(1U<<29)|(1U<<30);led_active=0;
+ }
+}
 void led_result(int ok) {
  GPIOG->BSRR=(1U<<(13+16))|(1U<<(14+16));
  GPIOG->BSRR=1U<<(ok?13:14);
+ led_started=ticks;led_duration=ok?700U:1200U;led_active=1;
 }
 uint8_t spi_transfer(uint8_t b) {
  uint32_t start=ticks;

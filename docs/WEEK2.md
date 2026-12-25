@@ -1,6 +1,6 @@
 # Tuần 2 — STM32 và đầu đọc RFID
 
-Phần mềm đã có firmware biên dịch cho STM32F429ZI, gateway serial và kiểm thử cục bộ. Chưa xác nhận chạy trên phần cứng. Phần hiển thị hiện dùng LED và terminal laptop. LCD chưa được lập trình trong bản này.
+Phần mềm đã có firmware biên dịch cho STM32F429ZI, gateway serial và kiểm thử cục bộ. Đã nạp firmware, nhận hello/pong và đọc được một UID thật qua COM5. Đã kiểm tra bật/tắt LED qua thanh ghi GPIO trên board. Phần hiển thị hiện dùng LED và terminal laptop. LCD chưa được lập trình trong bản này.
 
 ## Chạy phần mềm trước khi lắp
 
@@ -40,7 +40,7 @@ Nạp sẽ thay chương trình hiện có trong Flash của STM32. Lệnh dư�
 python firmware/device.py flash
 ```
 
-Mình chưa thực hiện lệnh nạp. Sau khi nạp, LED xanh PG13 nhấp nháy khoảng mỗi giây. RC522 chưa nối sẽ báo `connected:false`, đây là kết quả dự kiến ở bước này.
+Mình chưa thực hiện lệnh nạp. Sau khi nạp, LED PG13/PG14 tắt khi chờ. Khi đọc được UID hợp lệ, PG13 xanh sáng khoảng 700 ms rồi tự tắt, kể cả khi gateway chưa mở. ERROR bật PG14 đỏ khoảng 1,2 giây. RC522 chưa nối sẽ báo `connected:false`, đây là kết quả dự kiến ở bước này.
 
 ```powershell
 .venv/Scripts/python.exe -m gateway.main --port COM5
@@ -84,12 +84,12 @@ Nếu dùng USB–UART rời, cần xác nhận đường ST-LINK_TX đã đư�
 
 Đây là thao tác thay UID mẫu trong DB local. Nó từ chối UID đã dùng cho đối tượng khác. UID lưu dạng hex viết hoa, hỗ trợ 4, 7 hoặc 10 byte. Chưa đưa UID hay thông tin cá nhân thật lên Git.
 
-4. Quét lại thẻ đã đăng ký. Laptop hiển thị STUDENT/DEVICE cùng tên, gửi OK và LED xanh sáng. LED xanh còn có chức năng heartbeat, không có nghĩa là mượn thành công. Tuần 2 chưa kết nối giao dịch server.
+4. Quét lại thẻ đã đăng ký. Laptop hiển thị STUDENT/DEVICE cùng tên, gửi OK và LED xanh sáng. LED xanh báo đọc UID hoặc phản hồi OK, chưa có nghĩa là mượn thành công. Tuần 2 chưa kết nối giao dịch server.
 
 ## Tiêu chí nghiệm thu phần cứng còn chờ
 
 - ST-LINK được phát hiện, sao lưu và nạp verify thành công.
-- LED heartbeat chạy, USER đổi BORROW/RETURN.
+- PG13 sáng khi đọc UID, tự tắt khi chờ, USER đổi BORROW/RETURN.
 - Laptop nhận hello/pong và board nhận OK/ERROR.
 - RC522 đọc được ít nhất hai UID khác nhau.
 - Quét thẻ đăng ký được phân loại đúng, thẻ lạ được báo lỗi.
@@ -107,3 +107,7 @@ Không báo hoàn tất các mục trên trước khi thử trực tiếp. Drive
 - [OpenOCD xPack](https://github.com/xpack-dev-tools/openocd-xpack/releases/tag/v0.12.0-7).
 
 Nguồn CMSIS được giữ kèm license và SHA256 trong `firmware/vendor/sources.json`. Mã ứng dụng dự án do mình soạn cho bài tập, chưa gán license công khai cho toàn repo.
+
+## Điều chỉnh LED sau khi thử board
+
+PG13 xanh sáng 700 ms khi firmware đọc được UID hợp lệ, không cần gateway. PG14 đỏ sáng 1,2 giây khi nhận ERROR hoặc khởi tạo reader không phản hồi. Không có heartbeat nhấp nháy khi chờ. OK cũng bật PG13 700 ms. Kiểm tra thanh ghi ODR cho kết quả xanh 0x2000, đỏ 0x4000, sau timeout trở về 0. Kết quả lưu tại led-hardware-check.json. Đã đăng ký một thẻ sinh viên thật trong DB local, không đưa UID thật lên Git. Cần quét lại để xác nhận quan sát LED với thẻ sau bản sửa.
