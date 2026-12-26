@@ -13,6 +13,8 @@ Em xây dựng hệ thống quản lý mượn–trả thiết bị phòng thự
 5. Chuyển Trả, quét thẻ sinh viên và chọn cùng thiết bị. Xem lịch sử có thời điểm trả.
 6. Giải thích chống giao dịch lặp, mất mạng, quá hạn và giới hạn chống giả mạo khuôn mặt.
 
+Khi trình diễn danh sách mượn, chỉ ra nút Đang bảo trì hoặc Đang được mượn bị khóa. Khi chuyển sang Trả, danh sách yêu cầu quét thẻ trước và chỉ hiện thiết bị sinh viên vừa quét đang giữ. Sau khi trả thành công, thiết bị đó biến mất khỏi danh sách trả.
+
 ## Cấu trúc slide đề xuất
 
 1. Tên đề tài, tác giả và mục tiêu.

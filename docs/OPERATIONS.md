@@ -13,9 +13,13 @@ Lần đầu trên máy khác chạy `INSTALL_LAB.cmd`. Python 3.10 trở lên �
 
 Chọn Mượn, quét thẻ sinh viên, xác minh webcam 1:1 rồi quét tag thiết bị hoặc chọn thiết bị trên web. Chờ kết quả server. Khi thành công, database lưu một lượt mượn với `FACE_1_TO_1`, LCD hiển thị SUCCESS và web cập nhật danh sách.
 
+Danh sách mượn vẫn hiển thị thiết bị bảo trì hoặc đang được mượn, nhưng nút chọn bị vô hiệu hóa và ghi rõ lý do. Chỉ thiết bị có sẵn được chọn sau khi xác minh khuôn mặt. Server kiểm tra lại trạng thái trước khi gửi giao dịch để xử lý trường hợp dữ liệu thay đổi sau khi tải giao diện.
+
 ## Thao tác trả
 
 Chọn Trả, quét đúng thẻ người đã mượn, chọn hoặc quét thiết bị. Không yêu cầu webcam khi trả. Thời gian trả được ghi và thiết bị trở về Có sẵn. Việc quét là ghi nhận khai báo trả, không có cảm biến xác nhận thiết bị vật lý đã được đặt lại phòng.
+
+Trước khi quét thẻ, danh sách yêu cầu quét thẻ sinh viên. Sau khi quét, chỉ hiển thị các thiết bị có lượt mượn chưa trả của sinh viên đó. Nếu không có lượt mượn mở, giao diện báo không có thiết bị đang mượn. Thiết bị đã trả sẽ biến mất khỏi danh sách này.
 
 ## Chỉ có một thẻ trắng
 

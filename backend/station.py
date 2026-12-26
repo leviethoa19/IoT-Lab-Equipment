@@ -54,9 +54,16 @@ class Station:
  def select_device(self,device_id):
   with self.lock:
    if self.phase!='WAIT_DEVICE':raise ValueError('SCAN_STUDENT_FIRST')
-   with connect(self.db) as c:row=c.execute('SELECT uid FROM rfid_tags WHERE device_id=?',(device_id,)).fetchone()
-   if not row:raise ValueError('DEVICE_TAG_NOT_REGISTERED')
-   self.submit(row[0],'WEB_SELECTION')
+   with connect(self.db) as c:row=c.execute('SELECT d.status,d.maintenance,d.student_id,t.uid FROM device_status d LEFT JOIN rfid_tags t ON t.device_id=d.id WHERE d.id=?',(device_id,)).fetchone()
+   if not row:raise ValueError('UNKNOWN_DEVICE')
+   if self.action=='BORROW':
+    if row['maintenance'] or row['status']=='MAINTENANCE':raise ValueError('DEVICE_MAINTENANCE')
+    if row['status']!='AVAILABLE':raise ValueError('DEVICE_UNAVAILABLE')
+   else:
+    if row['status']!='BORROWED':raise ValueError('NO_OPEN_LOAN')
+    if not self.student or row['student_id']!=self.student['id']:raise ValueError('WRONG_BORROWER')
+   if not row['uid']:raise ValueError('DEVICE_TAG_NOT_REGISTERED')
+   self.submit(row['uid'],'WEB_SELECTION')
  def submit(self,device_uid,source):
   if not self.bus or not self.bus.ready:raise ValueError('MQTT_OFFLINE')
   with connect(self.db) as c:row=c.execute('SELECT uid FROM rfid_tags WHERE student_id=?',(self.student['id'],)).fetchone()

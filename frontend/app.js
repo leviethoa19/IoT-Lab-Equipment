@@ -34,8 +34,15 @@ function render(){
  if($('stageArea').innerHTML!==content)$('stageArea').innerHTML=content;
  if($('verifyNow'))$('verifyNow').onclick=()=>openCameraModal('verify',st.student.id);if($('nextSession'))$('nextSession').onclick=resetSession;
  $('lastUID').textContent=st.last_uid||'—';
- $('stationDevices').innerHTML=state.devices.map(d=>'<div class="devicechoice"><span>▦</span><div><strong>'+esc(d.name)+'</strong><small>'+esc(d.device_code)+' · '+esc(d.status==='AVAILABLE'?'Có sẵn':d.borrower||'Bảo trì')+'</small></div><button class="outline" data-select="'+d.id+'" '+(st.phase==='WAIT_DEVICE'?'':'disabled')+'>'+(st.action==='RETURN'?'Trả':'Chọn')+'</button></div>').join('');
+
+ const returning=st.action==='RETURN';
+ $('deviceChoiceTitle').textContent=returning?'Thiết bị bạn đang mượn':'Chọn thiết bị để mượn';
+ $('deviceChoiceHelp').textContent=returning?'Quét thẻ sinh viên để xem và trả những thiết bị đang mượn của bạn.':'Chọn thiết bị có sẵn sau khi xác minh khuôn mặt. Thiết bị đang bảo trì hoặc đang được mượn sẽ không thể chọn.';
+ const choices=LabDeviceChoices.choices(state.devices,st);
+ const choiceMarkup=choices.length?choices.map(({device:d,disabled,label})=>'<div class="devicechoice'+(disabled?' unavailable':'')+'"><span>▦</span><div><strong>'+esc(d.name)+'</strong><small>'+esc(d.device_code)+' · '+esc(d.status==='MAINTENANCE'||d.maintenance?'Bảo trì':d.status==='AVAILABLE'?'Có sẵn':returning?'Bạn đang mượn':d.borrower||'Đang được mượn')+'</small></div><button class="outline" data-select="'+d.id+'" '+(disabled?'disabled':'')+'>'+esc(label)+'</button></div>').join(''):empty(returning?(st.student?'Bạn không có thiết bị đang mượn':'Quét thẻ sinh viên trước'):'Chưa có thiết bị',returning?'Danh sách chỉ hiển thị các lượt mượn chưa trả của đúng sinh viên.':'');
+ if($('stationDevices').innerHTML!==choiceMarkup)$('stationDevices').innerHTML=choiceMarkup;
  document.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>act(()=>api('/devices/'+b.dataset.select+'/select','POST',{})));
+
  renderDevices();renderStudents();renderHistory();
  $('connectionDetails').innerHTML='<p class="muted">Serial '+esc(st.port||'chưa kết nối')+'<br>Broker '+esc(st.mqtt_host||'')+'<br>Model '+(st.face_ready?'đã sẵn sàng':'chưa tải')+'</p>';
  if(st.result?.request_id&&state.lastResult!==st.result.request_id){state.lastResult=st.result.request_id;toast(st.result.success?'Giao dịch đã được server xác nhận':friendly(st.result.code),!st.result.success)}

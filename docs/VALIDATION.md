@@ -27,4 +27,14 @@ Kết quả trên phân biệt kiểm thử tự động với nghiệm thu ph�
 
 ## Bổ sung quản lý sinh viên
 
-Tổng bộ kiểm thử hiện tại 66 test đạt, gồm 17 test mới cho sửa thông tin và vòng đời gán thẻ. Đã kiểm tra biểu mẫu Sửa thông tin và các nút thao tác trên UI thật. Không dùng hồ sơ thật để thử xóa hoặc hủy gán.
+Tại mốc bổ sung quản lý sinh viên, 66 test Python đạt, gồm 17 test mới cho sửa thông tin và vòng đời gán thẻ. Đã kiểm tra biểu mẫu Sửa thông tin và các nút thao tác trên UI thật. Không dùng hồ sơ thật để thử xóa hoặc hủy gán.
+
+## Bổ sung danh sách chọn thiết bị
+
+- Tổng hiện tại 73 test Python và 8 test JavaScript đạt. Kiểm tra cú pháp `frontend/app.js` đạt.
+- Test JavaScript kiểm tra khóa thiết bị bảo trì/đang được mượn, điều kiện phiên, chỉ hiện lượt mượn của đúng sinh viên, đổi sinh viên và loại thiết bị đã trả.
+- 7 test Python mới kiểm tra chặn lựa chọn không hợp lệ trước khi publish MQTT, gồm thiết bị bảo trì, đang được mượn, chưa mượn, sai người mượn và trạng thái thay đổi sau khi tải UI.
+- Đã kiểm tra UI thật hiển thị nút bị khóa cho thiết bị bảo trì/đang được mượn và danh sách trả trống kèm yêu cầu quét thẻ khi chưa nhận diện sinh viên.
+- Ở lần kiểm tra giao diện này, ứng dụng báo chưa kết nối STM32. Chưa thực hiện vòng quét thẻ thật cho riêng bản cập nhật danh sách; việc lọc theo sinh viên được kiểm chứng bằng test tự động với dữ liệu thử.
+
+Chạy lại bằng `node --test tests/test_device_choices.js`, `node --check frontend/app.js` và `.venv/Scripts/python.exe -m unittest discover -s tests -q`.
